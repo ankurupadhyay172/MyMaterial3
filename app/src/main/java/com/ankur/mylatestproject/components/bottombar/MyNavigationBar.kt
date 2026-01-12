@@ -4,6 +4,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -25,8 +27,22 @@ fun MyNavigationBar() {
     NavigationBar() {
        items.forEachIndexed { index, item ->
        NavigationBarItem(selected = selected==index, onClick = {selected = index},
-           icon = { Icon(icons[index],item) },
-           label = { Text(item) })
+           icon = {
+               BadgedBox(
+                   badge = {
+                       // Display the badge only for the third item (index 2). [2, 3]
+                       if (index == 2) {
+                           Badge {
+                               Text("3")
+                           }
+                       }
+                   }
+               ) {
+                   Icon(icons[index], contentDescription = item)
+               }
+           },
+           label = { Text(item) }
+       )
     }
     }
 }

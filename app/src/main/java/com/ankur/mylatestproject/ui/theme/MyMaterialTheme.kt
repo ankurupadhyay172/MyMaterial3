@@ -13,77 +13,51 @@ import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
 
-    /* ---------- Primary (Actions) ---------- */
-    primary = Color(0xFF8B5E3C),
-    onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFF5A3822),
-    onPrimaryContainer = Color(0xFFFFEEDD),
-
-    /* ---------- Secondary (Selection) ---------- */
-    secondary = Color(0xFFFF9BB5),
-    secondaryContainer = Color(0xFFFFC1D6),
-    onSecondaryContainer = Color(0xFF3A1A22),
-
-    /* ---------- Tertiary (Accents) ---------- */
-    tertiary = Color(0xFFD4A373),
-    tertiaryContainer = Color(0xFF6B4F2E),
-    onTertiaryContainer = Color(0xFFFFEAD1),
+    /* ---------- Primary actions ---------- */
+    primary = Color(0xFF58A6FF),                 // Buttons, active checkbox, active toggle
+    onPrimary = Color.Black,                     // Content on primary
+    primaryContainer = Color(0xFF1F3A5F),         // FAB background
+    onPrimaryContainer = Color(0xFFD6E4FF),
 
     /* ---------- Top Bar ---------- */
-    surface = Color(0xFF2E1A12),
-    onSurface = Color(0xFFFFF2E6),
-    onSurfaceVariant = Color(0xFFD7C2B8),
+    surface = Color(0xFF121212),                  // Top bar background
+    onSurface = Color(0xFFE6E6E6),                 // Top bar title
+    onSurfaceVariant = Color(0xFFB3B3B3),          // Action icons
 
     /* ---------- Bottom Bar ---------- */
-    surfaceContainer = Color(0xFFFFC1D6),
+    surfaceContainer = Color(0xFF1C1C1C),          // Bottom bar background
+    secondaryContainer = Color(0xFF2A3F5F),        // Selected item background
+    onSecondaryContainer = Color(0xFFBBD7FF),      // Selected icon & text
 
     /* ---------- Central Content ---------- */
-    background = Color(0xFF1E1613),
-    onBackground = Color(0xFFFFF2E6),
-    surfaceVariant = Color(0xFF2A1F1B),
-    outline = Color(0xFF8D6E63),
+    background = Color.Black,                     // Screen background
+    onBackground = Color(0xFFE6E6E6),              // Content over background
 )
-
-
 
 
 
 private val LightColorScheme = lightColorScheme(
 
-    /* ---------- Primary (Main brand action) ---------- */
-    primary = Color(0xFF6F3C2F),
-    onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFFFFD8CC),
-    onPrimaryContainer = Color(0xFF3B1A12),
-
-    /* ---------- Secondary (Highlights / Selection) ---------- */
-    secondary = Color(0xFFFF7F9C),
-    secondaryContainer = Color(0xFF4CAF50),
-    onSecondaryContainer = Color(0xFF4A1B2A),
-
-    /* ---------- Tertiary (Accent / Offer / Badge) ---------- */
-    tertiary = Color(0xFFB08968),
-    tertiaryContainer = Color(0xFFFFE8CC),
-    onTertiaryContainer = Color(0xFF4E342E),
+    /* ---------- Primary actions ---------- */
+    primary = Color(0xFF1E88E5),                   // Buttons, active checkbox, toggle
+    onPrimary = Color.White,
+    primaryContainer = Color(0xFFD6E4FF),          // FAB background
+    onPrimaryContainer = Color(0xFF001C3B),
 
     /* ---------- Top Bar ---------- */
-    surface = Color(0xFF3E2723),
-    onSurface = Color(0xFFFFF6EE),
-    onSurfaceVariant = Color(0xFF6D4C41),
+    surface = Color(0xFFFFFFFF),                   // Top bar background
+    onSurface = Color(0xFF1C1B1F),                  // Top bar title
+    onSurfaceVariant = Color(0xFF6F6F6F),           // Action icons
 
     /* ---------- Bottom Bar ---------- */
-    surfaceContainer = Color(0xFFFFC1D6),
+    surfaceContainer = Color(0xFFF3F4F6),           // Bottom bar background
+    secondaryContainer = Color(0xFFD6E4FF),         // Selected item background
+    onSecondaryContainer = Color(0xFF1E3A5F),       // Selected icon & text
 
     /* ---------- Central Content ---------- */
-    background = Color(0xFFFFF8F2),
-    onBackground = Color(0xFF4A2C20),
-    surfaceVariant = Color(0xFFFFEDE0),
-    outline = Color(0xFF8D6E63),
-
+    background = Color(0xFFFDFDFD),                 // Screen background
+    onBackground = Color(0xFF1C1B1F),               // Content over background
 )
-
-
-
 
 
 @Composable
@@ -105,7 +79,7 @@ fun MyMaterialTheme(
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = Typography,
+        typography = MyNewTypography,
         content = content
     )
 }

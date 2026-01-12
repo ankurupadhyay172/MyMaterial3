@@ -32,3 +32,119 @@ val Typography = Typography(
     )
     */
 )
+
+
+/*
+headline*
+App bars / dialogs
+
+headlineLarge - for LargeTopAppBar title
+
+Ex- LargeTopAppBar(
+    title = { Text("Dashboard") } // headlineLarge
+)
+
+
+headlineMedium - for MediumTopAppBar title
+
+Ex - MediumTopAppBar(
+    title = { Text("Dashboard") } // headlineMedium
+)
+
+headlineSmall - for AlertDialog/DatePicker title
+
+Ex- AlertDialog(
+    title = { Text("Delete item?") } // headlineSmall
+)
+
+
+title*
+Toolbars / lists / cards
+
+titleLarge - for CenterAlignedTopAppBar/SmallTopAppBar title
+
+Ex -
+TopAppBar(
+    title = { Text("Profile") } // titleLarge
+)
+
+
+titleMedium - for
+-ListItem headline text
+-NavigationDrawerItem label
+-ExposedDropdownMenuBox selected item
+
+Ex -
+ListItem(
+    headlineContent = { Text("Settings") } // titleMedium
+)
+
+
+titleSmall - for
+-Card titles
+-Section headers inside surfaces
+-Dialog supporting titles
+
+
+body*
+Content / helpers
+
+bodyLarge - Text/ListItem supporting text (1-line)
+
+Ex -
+Text("Main content") // bodyLarge
+
+bodyMedium - Snackbar text/Dialog supporting text/ListItem supporting text (secondary)
+
+Ex -
+Snackbar {
+    Text("Item saved") // bodyMedium
+}
+
+bodySmall - for
+-TextField supporting / helper text
+-Error messages
+-Form hints
+
+Ex -
+TextField(
+    value = "",
+    onValueChange = {},
+    supportingText = { Text("Required") } // bodySmall
+)
+
+
+
+label*
+Buttons / nav / chips
+
+labelLarge - Button text
+
+Ex- Button(onClick = {}) {
+    Text("Submit") // labelLarge
+}
+
+labelMedium - for
+-Bottom Navigation (NavigationBar) labels
+-Tab text
+-NavigationRailItem labels
+
+Ex -NavigationBarItem(
+    label = { Text("Home") } // labelMedium
+)
+
+labelSmall - for
+-Chip text
+-Badge text
+-Dense / compact labels
+
+Ex- AssistChip(
+    label = { Text("Filter") } // labelSmall
+)
+
+
+*/
+
+
+
+
