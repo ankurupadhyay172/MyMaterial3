@@ -1,5 +1,6 @@
 package com.ankur.mylatestproject.components.topbar
 
+import androidx.compose.foundation.clickable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Person
@@ -11,11 +12,12 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SmallTopBar(scrollBehavior: TopAppBarScrollBehavior) {
-    TopAppBar(title = { Text("Hi, Ankur") },
+fun SmallTopBar(scrollBehavior: TopAppBarScrollBehavior,onClick:()-> Unit) {
+    TopAppBar(title = { Text("Hi, Ankur")},
         scrollBehavior = scrollBehavior,
         navigationIcon = {
             IconButton(onClick = {}) {
@@ -29,5 +31,5 @@ fun SmallTopBar(scrollBehavior: TopAppBarScrollBehavior) {
             IconButton(onClick = {}) {
             Icon(Icons.Default.Person,null)
             }
-        })
+        }, modifier = Modifier.clickable(onClick = onClick))
 }
