@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.ankur.mylatestproject.components.HomeScreen
 import com.ankur.mylatestproject.components.MyHomeScreen
+import com.ankur.mylatestproject.components.practice.ShapePracticeHome
 import com.ankur.mylatestproject.ui.theme.MyLatestProjectTheme
 import com.ankur.mylatestproject.ui.theme.MyMaterialTheme
 
@@ -21,8 +22,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            MyMaterialTheme {
-                MyHomeScreen()
+            MyLatestProjectTheme {
+                ShapePracticeHome()
             }
         }
     }
