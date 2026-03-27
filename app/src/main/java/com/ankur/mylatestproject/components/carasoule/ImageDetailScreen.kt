@@ -2,6 +2,7 @@ package com.ankur.mylatestproject.components.carasoule
 
 import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.animation.SharedTransitionScope
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
@@ -26,7 +27,10 @@ fun ImageDetailScreen(
                     sharedContentState = rememberSharedContentState(key = imageResId),
                     animatedVisibilityScope = animatedContentScope,
                     boundsTransform = {_,_->
-                        tween(1000)
+//                        tween(1000)
+                        spring(
+                            dampingRatio = 0.8f,
+                            stiffness = 380f)
                     }
                 ))
         }

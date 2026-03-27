@@ -1,5 +1,6 @@
 package com.ankur.mylatestproject.components.nav3
 
+import android.annotation.SuppressLint
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.SharedTransitionScope
@@ -13,10 +14,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,15 +33,16 @@ import com.ankur.mylatestproject.components.MyViewModel
 import com.ankur.mylatestproject.components.carasoule.CarouselExample_MultiBrowse
 import com.ankur.mylatestproject.components.carasoule.ImageDetailScreen
 
+@SuppressLint("UnusedContentLambdaTargetStateParameter")
 @Composable
 fun RootNavigation(modifier: Modifier = Modifier) {
 
     val backStack: SnapshotStateList<@JvmWildcard NavKey> =
         remember { mutableStateListOf(Screen.ListScreen) }
+    val selectedIndex = rememberSaveable { mutableIntStateOf(0) }
 
     SharedTransitionLayout {
         AnimatedContent(backStack.last()) {
-
             NavDisplay(
                 backStack = backStack,
                 modifier = modifier,
@@ -56,9 +59,11 @@ fun RootNavigation(modifier: Modifier = Modifier) {
                             item {
                                 CarouselExample_MultiBrowse(
                                     this@AnimatedContent,
-                                    this@SharedTransitionLayout
-                                ) {
-                                    backStack.add(Screen.ImageDetailScreen(it))
+                                    this@SharedTransitionLayout,
+                                    selectedIndex.intValue
+                                ) {image,index->
+                                    selectedIndex.intValue = index
+                                    backStack.add(Screen.ImageDetailScreen(image))
                                 }
                             }
                             items(50) {

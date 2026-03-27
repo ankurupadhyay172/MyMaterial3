@@ -3,10 +3,10 @@ package com.ankur.mylatestproject.components.carasoule
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.animation.SharedTransitionScope
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -26,7 +26,8 @@ import com.ankur.mylatestproject.R
 fun CarouselExample_MultiBrowse(
     animatedContentScope: AnimatedContentScope,
     sharedTransitionScope: SharedTransitionScope,
-    onImageClick:(Int)->Unit
+    selectedIndex:Int,
+    onImageClick:(Int,Int)->Unit,
 ) {
     data class CarouselItem(
         val id: Int,
@@ -47,7 +48,9 @@ fun CarouselExample_MultiBrowse(
 
 
         HorizontalMultiBrowseCarousel(
-            state = rememberCarouselState { items.count() },
+            state = rememberCarouselState (
+                itemCount = { items.count() },
+                initialItem = selectedIndex),
             modifier = Modifier
                 .fillMaxWidth()
                 .wrapContentHeight()
@@ -64,12 +67,16 @@ fun CarouselExample_MultiBrowse(
                     .sharedElement(
                         rememberSharedContentState(key = item.imageResId),
                         animatedVisibilityScope = animatedContentScope,
-                        boundsTransform = {_,_->
-                            tween(1000)
+                        boundsTransform = { _, _ ->
+//                            tween(1000)
+                            spring(
+                                dampingRatio = 0.8f,
+                                stiffness = 380f
+                            )
                         }
                     )
                     .clickable {
-                        onImageClick(item.imageResId)
+                        onImageClick(item.imageResId,i)
                     },
                 painter = painterResource(id = item.imageResId),
                 contentDescription = item.contentDescription,
