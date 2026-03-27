@@ -54,7 +54,6 @@ fun MyLatestProjectTheme(
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = MyTypography,
         content = content,
         shapes = Shapes(
             small = RoundedCornerShape(8.dp), //Chips

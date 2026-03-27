@@ -16,50 +16,55 @@ import androidx.compose.ui.unit.dp
 
 private val DarkColorScheme = darkColorScheme(
 
-    /* ---------- Primary actions ---------- */
-    primary = Color(0xFF58A6FF),                 // Buttons, active checkbox, active toggle
-    onPrimary = Color.Black,                     // Content on primary
-    primaryContainer = Color(0xFF1F3A5F),         // FAB background
-    onPrimaryContainer = Color(0xFFD6E4FF),
+    primary = Color(0xFFFF5AA7),
+    onPrimary = Color.Black,
 
-    /* ---------- Top Bar ---------- */
-    surface = Color(0xFF121212),                  // Top bar background
-    onSurface = Color(0xFFE6E6E6),                 // Top bar title
-    onSurfaceVariant = Color(0xFFB3B3B3),          // Action icons
+    primaryContainer = Color(0xFF5A1E39),
+    onPrimaryContainer = Color(0xFFFFD6E7),
 
-    /* ---------- Bottom Bar ---------- */
-    surfaceContainer = Color(0xFF1C1C1C),          // Bottom bar background
-    secondaryContainer = Color(0xFF2A3F5F),        // Selected item background
-    onSecondaryContainer = Color(0xFFBBD7FF),      // Selected icon & text
+    background = Color(0xFF2B0F18),   // Dark chocolate pink
+    onBackground = Color(0xFFFFE4EC),
 
-    /* ---------- Central Content ---------- */
-    background = Color.Black,                     // Screen background
-    onBackground = Color(0xFFE6E6E6),              // Content over background
+    surface = Color(0xFF3A1520),
+    onSurface = Color(0xFFFFE4EC),
+
+    surfaceContainer = Color(0xFF4A1C2B),
+
+    secondaryContainer = Color(0xFF6E2E49),
+    onSecondaryContainer = Color(0xFFFFD6E7),
+
+    tertiary = Color(0xFFFFB74D),
+    onTertiary = Color.Black
 )
 
 
 
 private val LightColorScheme = lightColorScheme(
 
-    /* ---------- Primary actions ---------- */
-    primary = Color(0xFF1E88E5),                   // Buttons, active checkbox, toggle
+    /* Brand */
+    primary = Color(0xFFFF2D8F),       // Vibrant cake pink
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFD6E4FF),          // FAB background
-    onPrimaryContainer = Color(0xFF001C3B),
 
-    /* ---------- Top Bar ---------- */
-    surface = Color(0xFFFFFFFF),                   // Top bar background
-    onSurface = Color(0xFF1C1B1F),                  // Top bar title
-    onSurfaceVariant = Color(0xFF6F6F6F),           // Action icons
+    primaryContainer = Color(0xFFFFC1DD),
+    onPrimaryContainer = Color(0xFF3A0018),
 
-    /* ---------- Bottom Bar ---------- */
-    surfaceContainer = Color(0xFFF3F4F6),           // Bottom bar background
-    secondaryContainer = Color(0xFFD6E4FF),         // Selected item background
-    onSecondaryContainer = Color(0xFF1E3A5F),       // Selected icon & text
+    /* Background (Very visible change) */
+    background = Color(0xFFFF4FA3),    // Soft strawberry milk background
+    onBackground = Color(0xFFFFFFFF),
 
-    /* ---------- Central Content ---------- */
-    background = Color(0xFFFDFDFD),                 // Screen background
-    onBackground = Color(0xFF1C1B1F),               // Content over background
+    /* Cards / surfaces */
+    surface = Color(0xFFFFF0F5),       // Cream pink
+    onSurface = Color(0xFF2B1A1F),
+
+    surfaceContainer = Color(0xFFFFD6E5),
+
+    /* Bottom navigation selected */
+    secondaryContainer = Color(0xFFFF8FB8),
+    onSecondaryContainer = Color(0xFF4A0026),
+
+    /* Accent */
+    tertiary = Color(0xFFFFB74D),      // Mango dessert accent
+    onTertiary = Color.Black
 )
 
 
@@ -81,9 +86,10 @@ fun MyMaterialTheme(
     }
 
     val MyShapes = Shapes(
-        small = RoundedCornerShape(8.dp), //Chips
-        medium = RoundedCornerShape(16.dp), // Cards
-        extraLarge = RoundedCornerShape(42.dp) //bottom sheet,Dialoge
+        small = RoundedCornerShape(12.dp),   // Chips
+        medium = RoundedCornerShape(20.dp),  // Cards
+        large = RoundedCornerShape(28.dp),   // Dialogs
+        extraLarge = RoundedCornerShape(40.dp) // Bottom sheets
     )
 
     MaterialTheme(

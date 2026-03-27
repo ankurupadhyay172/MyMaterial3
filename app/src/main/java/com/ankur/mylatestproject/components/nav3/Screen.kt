@@ -8,5 +8,7 @@ sealed interface Screen: NavKey {
     data object ListScreen: Screen
     @Serializable
     data class DetailScreen(val id: Int): Screen
+    @Serializable
+    data class ImageDetailScreen(val imageRes:Int): Screen
 
 }
