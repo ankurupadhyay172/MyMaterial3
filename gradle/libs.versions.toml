@@ -11,7 +11,7 @@ composeBom = "2024.09.00"
 compose-material3 = "1.5.0-alpha12"
 nav3Core = "1.0.1"
 lifecycleViewmodelNav3 = "2.11.0-alpha01"
-composeAnimation = "1.7.0-alpha07"
+composeAnimation = "1.10.6"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
