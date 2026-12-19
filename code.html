@@ -1,0 +1,1241 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaya Suites — Front Desk Home (Tablet)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'available': '#15803D',
+            'on-available': '#FFFFFF',
+            'available-container': '#DCFCE7',
+            'on-available-container': '#14532D',
+            'booked': '#C81E1E',
+            'on-booked': '#FFFFFF',
+            'booked-container': '#FEE2E2',
+            'on-booked-container': '#7F1D1D',
+            'accent': '#0071C2',
+            'light-primary': '#0071C2',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#E0F2FE',
+            'light-on-primary-container': '#004B87',
+            'light-secondary': '#047857',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#D1FAE5',
+            'light-on-secondary-container': '#065F46',
+            'light-tertiary': '#B93800',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#FFEDD5',
+            'light-on-tertiary-container': '#7C2D12',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#F7FAFC',
+            'light-on-background': '#161B26',
+            'light-surface': '#F7FAFC',
+            'light-surface-dim': '#E2E8F0',
+            'light-surface-bright': '#FFFFFF',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F1F5F9',
+            'light-surface-container': '#E8EFF7',
+            'light-surface-container-high': '#E0E8F2',
+            'light-surface-container-highest': '#D5E0EC',
+            'light-on-surface': '#161B26',
+            'light-surface-variant': '#E2E8F0',
+            'light-on-surface-variant': '#475569',
+            'light-outline': '#64748B',
+            'light-outline-variant': '#CBD5E1',
+            'light-inverse-surface': '#1E293B',
+            'light-inverse-on-surface': '#F8FAFC',
+            'light-inverse-primary': '#7DD3FC',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '40px',
+            'page-margin': '16px',
+          },
+          fontFamily: {
+            'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+            'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+          },
+          transitionDuration: {
+            'state-change': '100ms',
+            'surface-enter': '220ms',
+            'surface-exit': '150ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+            'surface-exit': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div id="home-view" class="min-h-[1024px] w-full bg-light-surface flex flex-col pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Tablet Top Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm md:gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">hotel</span>
+          </div>
+          <div>
+            <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Kaya Suites</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Fri, Dec 18</p>
+          </div>
+        </div>
+
+        <div class="order-3 w-full md:order-none md:flex-1 md:max-w-sm">
+          <div class="relative w-full">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="room-search" type="search" placeholder="Search room or guest..." aria-label="Search room number or guest name" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded-md bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+          </div>
+        </div>
+
+        <button id="open-walkin-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="shrink-0 h-10 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">New Booking</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Tablet Workspace -->
+    <main class="flex-1 px-gutter-lg py-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- Check-In / Check-Out Confirmation Toast -->
+      <div id="home-toast" hidden role="status" class="rounded-md bg-available-container text-on-available-container border border-available/30 px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span class="material-symbols-outlined text-title-md text-available shrink-0" aria-hidden="true">check_circle</span>
+          <span id="home-toast-text" data-design-text-token="body-md" class="font-body text-body-md">Room updated.</span>
+        </div>
+        <button id="home-toast-close" type="button" aria-label="Dismiss message" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-on-available-container hover:bg-available/10 shrink-0">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Filter Bar & Status Legend -->
+      <section aria-label="Room filters" class="flex flex-wrap items-center gap-gutter-sm">
+        <button data-filter="all" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary-container text-light-on-primary-container border border-light-primary/30 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md">All (10)</span>
+        </button>
+
+        <button data-filter="available" data-component-id="chip-filter-unselected" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <span class="w-2 h-2 rounded-full bg-available shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Available (4)</span>
+        </button>
+
+        <button data-filter="booked" data-component-id="chip-filter-unselected" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <span class="w-2 h-2 rounded-full bg-booked shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Booked (6)</span>
+        </button>
+
+        <button data-filter="floor-1" data-component-id="chip-filter-unselected" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Floor 1</span>
+        </button>
+
+        <button data-filter="floor-2" data-component-id="chip-filter-unselected" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Floor 2</span>
+        </button>
+      </section>
+
+      <!-- Tablet 3-Column Room Grid -->
+      <section aria-label="Room inventory grid">
+        <div id="room-grid" class="grid grid-cols-2 md:grid-cols-3 gap-gutter-sm md:gap-gutter-md items-stretch">
+          <!-- Room cards rendered dynamically -->
+        </div>
+
+        <div id="empty-state" hidden class="bg-light-surface-container-lowest rounded-md p-gutter-xl border border-light-outline-variant text-center flex flex-col items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-display-lg text-light-on-surface-variant" aria-hidden="true">bed</span>
+          <p data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">No matching rooms</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Try clearing your search or switching the status filter.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Tabs (Android Tablet) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-xl py-gutter-sm">
+      <ul class="max-w-2xl mx-auto grid grid-cols-4 gap-gutter-md">
+        <li>
+          <a href="#home" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md bg-light-primary-container/60 text-light-on-primary-container">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">grid_view</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#bookings" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Bookings</span>
+          </a>
+        </li>
+        <li>
+          <a href="#guests" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Guests</span>
+          </a>
+        </li>
+        <li>
+          <a href="#housekeeping" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cleaning_services</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Rooms</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Tablet Slide-Over Quick Check-In / Booking Drawer -->
+    <div id="drawer-backdrop" hidden class="fixed inset-0 z-30 bg-light-on-surface/40 flex justify-end">
+      <aside role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="w-full max-w-md min-h-[1024px] bg-light-surface-container-lowest p-gutter-lg border-l border-light-outline-variant shadow-xl flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div>
+              <div class="flex items-center gap-gutter-sm">
+                <h2 id="drawer-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">Room 102</h2>
+                <span id="drawer-status-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-available-container text-on-available-container">
+                  <span class="w-2 h-2 rounded-full bg-available" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Available</span>
+                </span>
+              </div>
+              <p id="drawer-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">King Deluxe · Floor 1 · $145 / night</p>
+            </div>
+            <button id="close-drawer-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close booking drawer" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <form id="booking-form" class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="guest-name-input" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Guest full name</label>
+              <input id="guest-name-input" type="text" required placeholder="e.g. Rohan Kapoor" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="nights-select" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Stay length</label>
+                <select id="nights-select" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+                  <option value="1">1 Night</option>
+                  <option value="2" selected>2 Nights</option>
+                  <option value="3">3 Nights</option>
+                  <option value="4">4 Nights</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="checkin-type-select" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Action</label>
+                <select id="checkin-type-select" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+                  <option value="checkin">Check In Now</option>
+                  <option value="reserve">Reserve Later</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between bg-light-surface-container-low rounded-md px-gutter-md py-gutter-md">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Estimated total</span>
+              <span id="drawer-total" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface tabular-nums">₹6,998</span>
+            </div>
+
+            <button id="drawer-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-md rounded-md bg-light-primary text-light-on-primary hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Confirm Booking</span>
+            </button>
+          </form>
+        </div>
+
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Rates include GST. Tap outside or close to return to the room board.
+        </p>
+      </aside>
+    </div>
+
+  </div>
+
+  <!-- In-Page Guest Check-In & KYC View (opened on room card click) -->
+  <div id="checkin-view" hidden class="min-h-[1024px] w-full bg-light-surface flex flex-col pb-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md">
+      <div class="max-w-2xl mx-auto flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button id="checkin-back-btn" type="button" aria-label="Back to room board" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </button>
+          <div class="min-w-0">
+            <h1 id="checkin-room-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface tabular-nums">Room 101</h1>
+            <p id="checkin-room-subheading" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Deluxe King · Floor 1 · ₹3,499 / night</p>
+          </div>
+        </div>
+        <span id="checkin-status-pill" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-available text-on-available shrink-0">
+          <span class="w-2 h-2 rounded-full bg-light-surface-container-lowest" aria-hidden="true"></span>
+          <span id="checkin-status-text" data-design-text-token="label-md" class="font-label text-label-md">Available</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="flex-1 px-gutter-lg py-gutter-lg">
+      <form id="kyc-checkin-form" novalidate class="max-w-2xl mx-auto flex flex-col gap-gutter-lg">
+        <!-- Customer Photo (User Icon + Camera Icon) -->
+        <section aria-label="Customer photo" class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col items-center text-center gap-gutter-sm">
+          <div class="relative inline-block">
+            <button id="kyc-photo-btn" type="button" aria-label="Take customer photo" class="w-24 h-24 rounded-full bg-light-primary-container text-light-on-primary-container border-2 border-light-primary/30 flex items-center justify-center overflow-hidden hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+              <span id="kyc-user-icon" class="material-symbols-outlined text-display-lg" aria-hidden="true">person</span>
+              <img id="kyc-photo-preview" alt="Customer photo preview" hidden class="w-full h-full object-cover">
+            </button>
+            <button id="kyc-camera-btn" type="button" aria-label="Open camera for customer photo" class="absolute -bottom-1 -right-1 w-9 h-9 rounded-full bg-light-primary text-light-on-primary border-2 border-light-surface-container-lowest shadow-sm flex items-center justify-center hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+            </button>
+            <input id="kyc-photo-input" type="file" accept="image/*" capture="user" class="sr-only">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Customer Photo</h2>
+            <p id="kyc-photo-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Optional · Tap camera icon to take or upload photo</p>
+          </div>
+        </section>
+
+        <!-- Guest Details -->
+        <section aria-label="Guest details" class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Guest Details</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="kyc-guest-name" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Full Name</label>
+              <input id="kyc-guest-name" type="text" placeholder="e.g. Aarav Sharma" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="kyc-guest-mobile" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Mobile Number</label>
+              <div class="flex items-center rounded-md bg-light-surface border border-light-outline-variant focus-within:ring-2 focus-within:ring-light-primary focus-within:border-light-primary overflow-hidden">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant px-gutter-sm py-gutter-sm bg-light-surface-container-low border-r border-light-outline-variant shrink-0">+91</span>
+                <input id="kyc-guest-mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="98765 43210" class="w-full px-gutter-md py-gutter-sm bg-transparent border-0 font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs sm:col-span-2">
+              <label for="kyc-guest-vehicle" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Vehicle Number <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">(Optional)</span></label>
+              <input id="kyc-guest-vehicle" type="text" placeholder="e.g. MH 12 AB 1234" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface border border-light-outline-variant font-mono text-mono-md uppercase text-light-on-surface placeholder:text-light-on-surface-variant placeholder:normal-case focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+            </div>
+          </div>
+        </section>
+
+        <!-- ID Document -->
+        <section aria-label="Identity document" class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">ID Document</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Select document type and capture front &amp; back photos</p>
+          </div>
+          <div role="radiogroup" aria-label="Document type" class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" data-doc-type="Aadhaar Card" aria-checked="true" role="radio" class="kyc-doc-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary-container text-light-on-primary-container border border-light-primary/40 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Aadhaar Card</span>
+            </button>
+            <button type="button" data-doc-type="Voter ID" aria-checked="false" role="radio" class="kyc-doc-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Voter ID</span>
+            </button>
+            <button type="button" data-doc-type="Passport" aria-checked="false" role="radio" class="kyc-doc-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Passport</span>
+            </button>
+            <button type="button" data-doc-type="Driving Licence" aria-checked="false" role="radio" class="kyc-doc-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Driving Licence</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Front Photo</span>
+              <button id="kyc-front-btn" type="button" class="relative w-full min-h-[140px] rounded-md bg-light-surface border-2 border-dashed border-light-outline-variant hover:border-light-primary hover:bg-light-primary-container/20 flex flex-col items-center justify-center gap-gutter-xs p-gutter-md overflow-hidden transition-colors duration-state-change ease-state-change">
+                <span class="kyc-doc-placeholder flex flex-col items-center gap-gutter-xs">
+                  <span class="w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_a_photo</span></span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Capture Front</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tap to take or upload</span>
+                </span>
+                <img id="kyc-front-preview" alt="Document front preview" hidden class="absolute inset-0 w-full h-full object-cover">
+              </button>
+              <input id="kyc-front-input" type="file" accept="image/*" capture="environment" class="sr-only">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Back Photo</span>
+              <button id="kyc-back-btn" type="button" class="relative w-full min-h-[140px] rounded-md bg-light-surface border-2 border-dashed border-light-outline-variant hover:border-light-primary hover:bg-light-primary-container/20 flex flex-col items-center justify-center gap-gutter-xs p-gutter-md overflow-hidden transition-colors duration-state-change ease-state-change">
+                <span class="kyc-doc-placeholder flex flex-col items-center gap-gutter-xs">
+                  <span class="w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_a_photo</span></span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Capture Back</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tap to take or upload</span>
+                </span>
+                <img id="kyc-back-preview" alt="Document back preview" hidden class="absolute inset-0 w-full h-full object-cover">
+              </button>
+              <input id="kyc-back-input" type="file" accept="image/*" capture="environment" class="sr-only">
+            </div>
+          </div>
+        </section>
+
+        <!-- Additional Members -->
+        <section aria-label="Additional members" class="flex flex-col gap-gutter-md">
+          <div id="kyc-members-list" class="flex flex-col gap-gutter-md"></div>
+          <button id="kyc-add-member-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-md rounded-md bg-light-surface-container-lowest text-light-primary border border-light-primary/40 hover:bg-light-primary-container/40 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Add Another Member</span>
+          </button>
+        </section>
+
+        <!-- Stay & Payment -->
+        <section aria-label="Stay and payment" class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Stay &amp; Payment</h2>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Default: Check-in 2:00 PM · Check-out 11:00 AM</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="kyc-rate-input" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Rate / Day (₹)</label>
+              <input id="kyc-rate-input" type="number" min="0" step="1" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="kyc-checkin-dt" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Check-In</label>
+              <input id="kyc-checkin-dt" type="datetime-local" value="2026-12-18T14:00" class="w-full px-gutter-sm py-gutter-sm rounded-md bg-light-surface border border-light-outline-variant font-body text-body-sm text-light-on-surface focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="kyc-checkout-dt" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Check-Out</label>
+              <input id="kyc-checkout-dt" type="datetime-local" value="2026-12-19T11:00" class="w-full px-gutter-sm py-gutter-sm rounded-md bg-light-surface border border-light-outline-variant font-body text-body-sm text-light-on-surface focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Payment Mode</span>
+            <div role="radiogroup" aria-label="Payment mode" class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" data-pay-mode="online" aria-checked="true" role="radio" class="kyc-pay-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary-container text-light-on-primary-container border border-light-primary/40 transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">qr_code_2</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Online</span>
+              </button>
+              <button type="button" data-pay-mode="cash" aria-checked="false" role="radio" class="kyc-pay-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">payments</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Cash</span>
+              </button>
+              <button type="button" data-pay-mode="both" aria-checked="false" role="radio" class="kyc-pay-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">account_balance_wallet</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Both (Online + Cash)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div id="kyc-paid-online-wrap" class="flex flex-col gap-gutter-xs">
+              <label id="kyc-paid-online-label" for="kyc-paid-online" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Amount Paid (₹)</label>
+              <input id="kyc-paid-online" type="number" min="0" step="1" value="0" placeholder="0" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+            </div>
+            <div id="kyc-paid-cash-wrap" hidden class="flex flex-col gap-gutter-xs">
+              <label for="kyc-paid-cash" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Cash Paid (₹)</label>
+              <input id="kyc-paid-cash" type="number" min="0" step="1" value="0" placeholder="0" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+            </div>
+          </div>
+        </section>
+
+        <!-- Room Orders & Extras -->
+        <section aria-label="Room orders and extras" class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+            <div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Room Orders &amp; Extras</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tap quick items or add custom food &amp; beverage charges</p>
+            </div>
+            <span id="kyc-orders-subtotal" data-design-text-token="label-lg" class="font-mono text-label-lg text-light-primary tabular-nums">₹0</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" data-item-name="Water Bottle" data-item-price="20" class="kyc-quick-order inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:border-light-primary hover:bg-light-primary-container/30 transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">+ Water ₹20</span>
+            </button>
+            <button type="button" data-item-name="Samosa (2 pcs)" data-item-price="40" class="kyc-quick-order inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:border-light-primary hover:bg-light-primary-container/30 transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">+ Samosa ₹40</span>
+            </button>
+            <button type="button" data-item-name="Veg Noodles" data-item-price="120" class="kyc-quick-order inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:border-light-primary hover:bg-light-primary-container/30 transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">+ Noodles ₹120</span>
+            </button>
+            <button type="button" data-item-name="Masala Chai" data-item-price="30" class="kyc-quick-order inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:border-light-primary hover:bg-light-primary-container/30 transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">+ Chai ₹30</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm items-end">
+            <div class="sm:col-span-6 flex flex-col gap-gutter-xs">
+              <label for="kyc-order-name" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Item Name</label>
+              <input id="kyc-order-name" type="text" placeholder="e.g. Tea, Mineral Water" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+            </div>
+            <div class="sm:col-span-3 flex flex-col gap-gutter-xs">
+              <label for="kyc-order-price" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Price (₹)</label>
+              <input id="kyc-order-price" type="number" min="1" step="1" placeholder="20" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface border border-light-outline-variant font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant tabular-nums focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+            </div>
+            <div class="sm:col-span-3">
+              <button id="kyc-add-order-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-primary-container text-light-on-primary-container border border-light-primary/30 hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Add Item</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="kyc-orders-list" class="flex flex-col gap-gutter-xs"></div>
+        </section>
+
+        <!-- Bill & Checkout Summary -->
+        <section aria-label="Bill summary" class="bg-light-surface-container-low rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Bill Summary</h2>
+            <span id="kyc-nights-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant tabular-nums">1 Night</span>
+          </div>
+          <div class="flex items-center justify-between text-light-on-surface-variant">
+            <span data-design-text-token="body-md" class="font-body text-body-md">Room Charges</span>
+            <span id="kyc-bill-room" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">₹3,499</span>
+          </div>
+          <div class="flex items-center justify-between text-light-on-surface-variant">
+            <span data-design-text-token="body-md" class="font-body text-body-md">Room Orders &amp; Extras</span>
+            <span id="kyc-bill-orders" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">₹0</span>
+          </div>
+          <div class="border-t border-light-outline-variant my-gutter-xs"></div>
+          <div class="flex items-center justify-between text-light-on-surface">
+            <span data-design-text-token="title-md" class="font-title text-title-md">Total Bill</span>
+            <span id="kyc-bill-total" data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums">₹3,499</span>
+          </div>
+          <div class="flex items-center justify-between text-available">
+            <span data-design-text-token="body-md" class="font-body text-body-md">Already Paid</span>
+            <span id="kyc-bill-paid" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">- ₹0</span>
+          </div>
+          <div class="flex items-center justify-between bg-light-surface-container-lowest rounded-md px-gutter-md py-gutter-sm border border-light-outline-variant mt-gutter-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Balance Left</span>
+            <span id="kyc-bill-balance" data-design-text-token="title-lg" class="font-title text-title-lg text-booked tabular-nums">₹3,499</span>
+          </div>
+        </section>
+
+        <div class="flex flex-col sm:flex-row gap-gutter-sm">
+          <button id="kyc-submit-btn" type="submit" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-primary text-light-on-primary hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">how_to_reg</span>
+            <span id="kyc-submit-label" data-design-text-token="label-lg" class="font-label text-label-lg">Confirm Check-In</span>
+          </button>
+          <button id="kyc-checkout-btn" hidden type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-available text-on-available hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">task_alt</span>
+            <span id="kyc-checkout-label" data-design-text-token="label-lg" class="font-label text-label-lg">Check Out &amp; Settle</span>
+          </button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const rooms = [
+        { number: '101', floor: 1, type: 'Deluxe King', rate: 3499, status: 'available', guest: '', meta: 'Available' },
+        { number: '102', floor: 1, type: 'Deluxe King', rate: 3499, status: 'available', guest: '', meta: 'Available' },
+        { number: '103', floor: 1, type: 'Twin Garden', rate: 2999, status: 'booked', guest: 'Aarav Mehta', meta: 'Check-in 2:00 PM' },
+        { number: '104', floor: 1, type: 'Twin Garden', rate: 2999, status: 'booked', guest: 'Priya Nair', meta: 'Out Dec 20' },
+        { number: '105', floor: 1, type: 'Classic Queen', rate: 2499, status: 'available', guest: '', meta: 'Available' },
+        { number: '106', floor: 1, type: 'Maharaja Suite', rate: 5499, status: 'booked', guest: 'Rohan Deshmukh', meta: 'Check-in 3:30 PM' },
+        { number: '201', floor: 2, type: 'Deluxe King', rate: 3699, status: 'booked', guest: 'Ananya Iyer', meta: 'Out Dec 19' },
+        { number: '202', floor: 2, type: 'Deluxe King', rate: 3699, status: 'available', guest: '', meta: 'Available' },
+        { number: '203', floor: 2, type: 'Executive Suite', rate: 5999, status: 'booked', guest: 'Vikram Rao', meta: 'Check-in 1:00 PM' },
+        { number: '204', floor: 2, type: 'Maharaja Suite', rate: 5499, status: 'booked', guest: 'Kabir Malhotra', meta: 'Out Dec 21' }
+      ];
+
+      let activeFilter = 'all';
+      let searchQuery = '';
+      let selectedRoomNumber = null;
+
+      const gridEl = document.getElementById('room-grid');
+      const emptyEl = document.getElementById('empty-state');
+      const searchInput = document.getElementById('room-search');
+      const filterChips = document.querySelectorAll('.filter-chip');
+
+      const drawerBackdrop = document.getElementById('drawer-backdrop');
+      const closeDrawerBtn = document.getElementById('close-drawer-btn');
+      const openWalkinBtn = document.getElementById('open-walkin-btn');
+      const drawerTitle = document.getElementById('drawer-title');
+      const drawerSubtitle = document.getElementById('drawer-subtitle');
+      const drawerBadge = document.getElementById('drawer-status-badge');
+      const guestInput = document.getElementById('guest-name-input');
+      const nightsSelect = document.getElementById('nights-select');
+      const actionSelect = document.getElementById('checkin-type-select');
+      const drawerTotal = document.getElementById('drawer-total');
+      const drawerSubmitBtn = document.getElementById('drawer-submit-btn');
+      const bookingForm = document.getElementById('booking-form');
+
+      function formatINR(amount) {
+        return '₹' + amount.toLocaleString('en-IN');
+      }
+
+      function updateStats() {
+        const available = rooms.filter(r => r.status === 'available').length;
+        const booked = rooms.filter(r => r.status === 'booked').length;
+
+        filterChips.forEach(chip => {
+          const f = chip.getAttribute('data-filter');
+          const span = chip.querySelector('span:last-child');
+          if (f === 'all') span.textContent = 'All (' + rooms.length + ')';
+          if (f === 'available') span.textContent = 'Available (' + available + ')';
+          if (f === 'booked') span.textContent = 'Booked (' + booked + ')';
+        });
+      }
+
+      function renderRooms() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = rooms.filter(r => {
+          if (activeFilter === 'available' && r.status !== 'available') return false;
+          if (activeFilter === 'booked' && r.status !== 'booked') return false;
+          if (activeFilter === 'floor-1' && r.floor !== 1) return false;
+          if (activeFilter === 'floor-2' && r.floor !== 2) return false;
+          if (q) {
+            const matchNum = r.number.toLowerCase().includes(q);
+            const matchGuest = r.guest.toLowerCase().includes(q);
+            const matchType = r.type.toLowerCase().includes(q);
+            return matchNum || matchGuest || matchType;
+          }
+          return true;
+        });
+
+        gridEl.innerHTML = '';
+
+        if (filtered.length === 0) {
+          emptyEl.hidden = false;
+          return;
+        }
+        emptyEl.hidden = true;
+
+        filtered.forEach(room => {
+          const isAvailable = room.status === 'available';
+          const card = document.createElement('article');
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('data-component-id', 'card-interactive-2');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'interactive');
+          card.className = isAvailable
+            ? 'bg-available text-on-available rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm cursor-pointer hover:opacity-95 transition-opacity duration-state-change ease-state-change'
+            : 'bg-booked text-on-booked rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm cursor-pointer hover:opacity-95 transition-opacity duration-state-change ease-state-change';
+
+          const badgeClass = isAvailable
+            ? 'bg-light-surface-container-lowest text-on-available-container'
+            : 'bg-light-surface-container-lowest text-on-booked-container';
+          const dotClass = isAvailable ? 'bg-available' : 'bg-booked';
+          const statusLabel = isAvailable ? 'Available' : 'Booked';
+          const fgClass = isAvailable ? 'text-on-available' : 'text-on-booked';
+
+          card.innerHTML = `
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 data-design-text-token="headline-md" class="font-mono text-headline-md ${fgClass} tabular-nums">${room.number}</h3>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full shrink-0 ${badgeClass}">
+                <span class="w-2 h-2 rounded-full ${dotClass}" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">${statusLabel}</span>
+              </span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm ${fgClass}">${room.type}</p>
+              <p data-design-text-token="title-md" class="font-title text-title-md ${fgClass} tabular-nums">${isAvailable ? formatINR(room.rate) + ' / night' : room.guest}</p>
+              ${isAvailable ? '' : `<p data-design-text-token="body-sm" class="font-body text-body-sm ${fgClass}">${room.meta}</p>`}
+            </div>
+          `;
+
+          card.addEventListener('click', function () {
+            openKycView(room);
+          });
+          gridEl.appendChild(card);
+        });
+      }
+
+      function updateDrawerTotal() {
+        const room = rooms.find(r => r.number === selectedRoomNumber) || rooms[0];
+        const nights = parseInt(nightsSelect.value, 10) || 1;
+        drawerTotal.textContent = formatINR(room.rate * nights);
+      }
+
+      function openRoomDrawer(roomNum) {
+        const room = rooms.find(r => r.number === roomNum) || rooms.find(r => r.status === 'available') || rooms[0];
+        selectedRoomNumber = room.number;
+        const isAvailable = room.status === 'available';
+
+        drawerTitle.textContent = 'Room ' + room.number;
+        drawerSubtitle.textContent = room.type + ' · Floor ' + room.floor + ' · ' + formatINR(room.rate) + ' / night';
+
+        if (isAvailable) {
+          drawerBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-available-container text-on-available-container';
+          drawerBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-available" aria-hidden="true"></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Available</span>';
+          guestInput.value = '';
+          actionSelect.value = 'checkin';
+          drawerSubmitBtn.querySelector('span').textContent = 'Confirm Booking';
+        } else {
+          drawerBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-booked-container text-on-booked-container';
+          drawerBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-booked" aria-hidden="true"></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Booked</span>';
+          guestInput.value = room.guest;
+          actionSelect.value = 'checkin';
+          drawerSubmitBtn.querySelector('span').textContent = room.meta.startsWith('Check-in') ? 'Complete Check-In' : 'Update Stay';
+        }
+
+        updateDrawerTotal();
+        drawerBackdrop.hidden = false;
+      }
+
+      function closeDrawer() {
+        drawerBackdrop.hidden = true;
+      }
+
+      filterChips.forEach(chip => {
+        chip.addEventListener('click', function () {
+          activeFilter = chip.getAttribute('data-filter');
+          filterChips.forEach(c => {
+            const isActive = c === chip;
+            c.setAttribute('aria-pressed', String(isActive));
+            if (isActive) {
+              c.className = 'filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary-container text-light-on-primary-container border border-light-primary/30 transition-colors duration-state-change ease-state-change';
+            } else {
+              c.className = 'filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change';
+            }
+          });
+          renderRooms();
+        });
+      });
+
+      searchInput.addEventListener('input', function (e) {
+        searchQuery = e.target.value;
+        renderRooms();
+      });
+
+      nightsSelect.addEventListener('change', updateDrawerTotal);
+      closeDrawerBtn.addEventListener('click', closeDrawer);
+      openWalkinBtn.addEventListener('click', function () {
+        const firstAvail = rooms.find(r => r.status === 'available') || rooms[0];
+        openRoomDrawer(firstAvail.number);
+      });
+      drawerBackdrop.addEventListener('click', function (e) {
+        if (e.target === drawerBackdrop) closeDrawer();
+      });
+
+      bookingForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const room = rooms.find(r => r.number === selectedRoomNumber);
+        if (room) {
+          room.status = 'booked';
+          room.guest = guestInput.value.trim() || 'Walk-in Guest';
+          const nights = parseInt(nightsSelect.value, 10) || 1;
+          room.meta = actionSelect.value === 'checkin'
+            ? 'Checked In · ' + nights + (nights === 1 ? ' night' : ' nights')
+            : 'Reserved · ' + nights + (nights === 1 ? ' night' : ' nights');
+        }
+        updateStats();
+        renderRooms();
+        closeDrawer();
+      });
+
+      // In-Page Guest Check-In & KYC View Logic
+      const homeView = document.getElementById('home-view');
+      const checkinView = document.getElementById('checkin-view');
+      const checkinBackBtn = document.getElementById('checkin-back-btn');
+      const checkinRoomHeading = document.getElementById('checkin-room-heading');
+      const checkinRoomSubheading = document.getElementById('checkin-room-subheading');
+      const checkinStatusPill = document.getElementById('checkin-status-pill');
+      const checkinStatusText = document.getElementById('checkin-status-text');
+      const kycGuestName = document.getElementById('kyc-guest-name');
+      const kycGuestMobile = document.getElementById('kyc-guest-mobile');
+      const kycGuestVehicle = document.getElementById('kyc-guest-vehicle');
+      const kycRateInput = document.getElementById('kyc-rate-input');
+      const kycCheckinDt = document.getElementById('kyc-checkin-dt');
+      const kycCheckoutDt = document.getElementById('kyc-checkout-dt');
+      const kycPaidOnlineWrap = document.getElementById('kyc-paid-online-wrap');
+      const kycPaidOnlineLabel = document.getElementById('kyc-paid-online-label');
+      const kycPaidOnline = document.getElementById('kyc-paid-online');
+      const kycPaidCashWrap = document.getElementById('kyc-paid-cash-wrap');
+      const kycPaidCash = document.getElementById('kyc-paid-cash');
+      const kycOrderName = document.getElementById('kyc-order-name');
+      const kycOrderPrice = document.getElementById('kyc-order-price');
+      const kycAddOrderBtn = document.getElementById('kyc-add-order-btn');
+      const kycOrdersList = document.getElementById('kyc-orders-list');
+      const kycOrdersSubtotal = document.getElementById('kyc-orders-subtotal');
+      const kycNightsBadge = document.getElementById('kyc-nights-badge');
+      const kycBillRoom = document.getElementById('kyc-bill-room');
+      const kycBillOrders = document.getElementById('kyc-bill-orders');
+      const kycBillTotal = document.getElementById('kyc-bill-total');
+      const kycBillPaid = document.getElementById('kyc-bill-paid');
+      const kycBillBalance = document.getElementById('kyc-bill-balance');
+      const kycSubmitLabel = document.getElementById('kyc-submit-label');
+      const kycCheckoutBtn = document.getElementById('kyc-checkout-btn');
+      const kycCheckoutLabel = document.getElementById('kyc-checkout-label');
+      const kycForm = document.getElementById('kyc-checkin-form');
+      const kycMembersList = document.getElementById('kyc-members-list');
+      const kycAddMemberBtn = document.getElementById('kyc-add-member-btn');
+      let kycRoomNumber = null;
+      let kycMemberCount = 0;
+      let kycPayMode = 'online';
+      let kycOrders = [];
+
+      function setPayMode(mode) {
+        kycPayMode = mode;
+        document.querySelectorAll('.kyc-pay-chip').forEach(c => {
+          const active = c.getAttribute('data-pay-mode') === mode;
+          c.setAttribute('aria-checked', String(active));
+          c.className = active
+            ? 'kyc-pay-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary-container text-light-on-primary-container border border-light-primary/40 transition-colors duration-state-change ease-state-change'
+            : 'kyc-pay-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change';
+        });
+        if (mode === 'both') {
+          kycPaidOnlineLabel.textContent = 'Online Paid (₹)';
+          kycPaidCashWrap.hidden = false;
+        } else if (mode === 'cash') {
+          kycPaidOnlineLabel.textContent = 'Cash Paid (₹)';
+          kycPaidCashWrap.hidden = true;
+        } else {
+          kycPaidOnlineLabel.textContent = 'Online Paid (₹)';
+          kycPaidCashWrap.hidden = true;
+        }
+        recalcBill();
+      }
+
+      function getNightsCount() {
+        const d1 = new Date(kycCheckinDt.value);
+        const d2 = new Date(kycCheckoutDt.value);
+        if (isNaN(d1.getTime()) || isNaN(d2.getTime())) return 1;
+        const diffDays = Math.ceil((d2.setHours(0, 0, 0, 0) - d1.setHours(0, 0, 0, 0)) / 86400000);
+        return Math.max(1, diffDays);
+      }
+
+      function recalcBill() {
+        const nights = getNightsCount();
+        const rate = Math.max(0, Number(kycRateInput.value) || 0);
+        const roomTotal = nights * rate;
+        const ordersTotal = kycOrders.reduce((sum, item) => sum + (Number(item.price) || 0), 0);
+        const totalBill = roomTotal + ordersTotal;
+        const paidPrimary = Math.max(0, Number(kycPaidOnline.value) || 0);
+        const paidSecondary = kycPayMode === 'both' ? Math.max(0, Number(kycPaidCash.value) || 0) : 0;
+        const totalPaid = paidPrimary + paidSecondary;
+        const balance = Math.max(0, totalBill - totalPaid);
+
+        kycNightsBadge.textContent = nights + (nights === 1 ? ' Night' : ' Nights');
+        kycOrdersSubtotal.textContent = formatINR(ordersTotal);
+        kycBillRoom.textContent = formatINR(roomTotal);
+        kycBillOrders.textContent = formatINR(ordersTotal);
+        kycBillTotal.textContent = formatINR(totalBill);
+        kycBillPaid.textContent = '- ' + formatINR(totalPaid);
+        kycBillBalance.textContent = formatINR(balance);
+        kycBillBalance.className = balance > 0
+          ? 'font-title text-title-lg text-booked tabular-nums'
+          : 'font-title text-title-lg text-available tabular-nums';
+        kycCheckoutLabel.textContent = balance > 0
+          ? 'Check Out & Settle (' + formatINR(balance) + ')'
+          : 'Check Out (Settled)';
+        return { nights, rate, roomTotal, ordersTotal, totalBill, totalPaid, balance };
+      }
+
+      function renderOrders() {
+        kycOrdersList.innerHTML = '';
+        kycOrders.forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-xs rounded-md bg-light-surface border border-light-outline-variant';
+          row.innerHTML = `
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">${item.name}</span>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">${formatINR(item.price)}</span>
+              <button type="button" aria-label="Remove item" class="kyc-remove-order inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:text-booked hover:bg-booked-container transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+              </button>
+            </div>
+          `;
+          row.querySelector('.kyc-remove-order').addEventListener('click', function () {
+            kycOrders.splice(idx, 1);
+            renderOrders();
+            recalcBill();
+          });
+          kycOrdersList.appendChild(row);
+        });
+        recalcBill();
+      }
+
+      document.querySelectorAll('.kyc-pay-chip').forEach(chip => {
+        chip.addEventListener('click', function () {
+          setPayMode(chip.getAttribute('data-pay-mode'));
+        });
+      });
+
+      document.querySelectorAll('.kyc-quick-order').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const name = btn.getAttribute('data-item-name');
+          const price = Number(btn.getAttribute('data-item-price')) || 0;
+          kycOrders.push({ name, price });
+          renderOrders();
+        });
+      });
+
+      kycAddOrderBtn.addEventListener('click', function () {
+        const name = kycOrderName.value.trim();
+        const price = Number(kycOrderPrice.value);
+        if (!name || !price || price <= 0) return;
+        kycOrders.push({ name, price });
+        kycOrderName.value = '';
+        kycOrderPrice.value = '';
+        renderOrders();
+      });
+
+      [kycRateInput, kycCheckinDt, kycCheckoutDt, kycPaidOnline, kycPaidCash].forEach(el => {
+        el.addEventListener('input', recalcBill);
+        el.addEventListener('change', recalcBill);
+      });
+
+      function openKycView(room) {
+        kycRoomNumber = room.number;
+        checkinRoomHeading.textContent = 'Room ' + room.number;
+        checkinRoomSubheading.textContent = room.type + ' · Floor ' + room.floor + ' · ' + formatINR(room.rate) + ' / night';
+        if (room.status === 'booked') {
+          checkinStatusPill.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-booked text-on-booked shrink-0';
+          checkinStatusText.textContent = 'Booked';
+          kycGuestName.value = room.guest || '';
+          kycSubmitLabel.textContent = 'Save Updates';
+          kycCheckoutBtn.hidden = false;
+        } else {
+          checkinStatusPill.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-available text-on-available shrink-0';
+          checkinStatusText.textContent = 'Available';
+          kycGuestName.value = '';
+          kycSubmitLabel.textContent = 'Confirm Check-In';
+          kycCheckoutBtn.hidden = true;
+        }
+        kycGuestMobile.value = room.mobile || '';
+        kycGuestVehicle.value = room.vehicle || '';
+        kycRateInput.value = room.ratePerDay || room.rate;
+        kycCheckinDt.value = room.checkinDt || '2026-12-18T14:00';
+        kycCheckoutDt.value = room.checkoutDt || '2026-12-19T11:00';
+        kycPaidOnline.value = room.paidPrimary || 0;
+        kycPaidCash.value = room.paidSecondary || 0;
+        kycOrders = Array.isArray(room.orders) ? room.orders.map(o => ({ ...o })) : [];
+        kycMembersList.innerHTML = '';
+        kycMemberCount = 0;
+        setPayMode(room.paymentMode || 'online');
+        renderOrders();
+        homeView.hidden = true;
+        checkinView.hidden = false;
+        window.scrollTo(0, 0);
+      }
+
+      checkinBackBtn.addEventListener('click', function () {
+        checkinView.hidden = true;
+        homeView.hidden = false;
+        window.scrollTo(0, 0);
+      });
+
+      const kycPhotoBtn = document.getElementById('kyc-photo-btn');
+      const kycCameraBtn = document.getElementById('kyc-camera-btn');
+      const kycPhotoInput = document.getElementById('kyc-photo-input');
+      const kycPhotoPreview = document.getElementById('kyc-photo-preview');
+      const kycUserIcon = document.getElementById('kyc-user-icon');
+      const kycPhotoHint = document.getElementById('kyc-photo-hint');
+
+      function triggerKycPhoto() { kycPhotoInput.click(); }
+      kycPhotoBtn.addEventListener('click', triggerKycPhoto);
+      kycCameraBtn.addEventListener('click', triggerKycPhoto);
+      kycPhotoInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          kycPhotoPreview.src = ev.target.result;
+          kycPhotoPreview.hidden = false;
+          kycUserIcon.hidden = true;
+          kycPhotoHint.textContent = 'Photo captured · Tap to retake';
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.querySelectorAll('.kyc-doc-chip').forEach(chip => {
+        chip.addEventListener('click', function () {
+          document.querySelectorAll('.kyc-doc-chip').forEach(c => {
+            const active = c === chip;
+            c.setAttribute('aria-checked', String(active));
+            c.className = active
+              ? 'kyc-doc-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary-container text-light-on-primary-container border border-light-primary/40 transition-colors duration-state-change ease-state-change'
+              : 'kyc-doc-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change';
+          });
+        });
+      });
+
+      function wireKycDoc(btnId, inputId, previewId) {
+        const btn = document.getElementById(btnId);
+        const input = document.getElementById(inputId);
+        const preview = document.getElementById(previewId);
+        const placeholder = btn.querySelector('.kyc-doc-placeholder');
+        btn.addEventListener('click', function () { input.click(); });
+        input.addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            preview.src = ev.target.result;
+            preview.hidden = false;
+            if (placeholder) placeholder.hidden = true;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+      wireKycDoc('kyc-front-btn', 'kyc-front-input', 'kyc-front-preview');
+      wireKycDoc('kyc-back-btn', 'kyc-back-input', 'kyc-back-preview');
+
+      kycAddMemberBtn.addEventListener('click', function () {
+        kycMemberCount += 1;
+        const idx = kycMemberCount;
+        const card = document.createElement('div');
+        card.className = 'bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-md';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Member ${idx + 1}</h3>
+            <button type="button" class="kyc-remove-member inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md text-booked hover:bg-booked-container transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Remove</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <div class="relative inline-block shrink-0">
+              <button type="button" aria-label="Take member photo" class="member-photo-btn w-16 h-16 rounded-full bg-light-primary-container text-light-on-primary-container border border-light-primary/30 flex items-center justify-center overflow-hidden hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                <span class="member-user-icon material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+                <img alt="Member photo preview" hidden class="member-photo-preview w-full h-full object-cover">
+              </button>
+              <button type="button" aria-label="Open camera for member photo" class="member-camera-btn absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-light-primary text-light-on-primary border-2 border-light-surface-container-lowest shadow-sm flex items-center justify-center hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">photo_camera</span>
+              </button>
+              <input type="file" accept="image/*" capture="user" class="member-photo-input sr-only">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Member Photo</span>
+              <span data-design-text-token="body-sm" class="member-photo-hint font-body text-body-sm text-light-on-surface-variant">Optional · Tap camera to add photo</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="kyc-member-name-${idx}" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Member Name</label>
+              <input id="kyc-member-name-${idx}" type="text" placeholder="e.g. Meera Sharma" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="kyc-member-doc-${idx}" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Document Type</label>
+              <select id="kyc-member-doc-${idx}" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+                <option value="Aadhaar Card">Aadhaar Card</option>
+                <option value="Voter ID">Voter ID</option>
+                <option value="Passport">Passport</option>
+                <option value="Driving Licence">Driving Licence</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-gutter-xs sm:col-span-2">
+              <label for="kyc-member-mobile-${idx}" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Mobile Number <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">(Optional)</span></label>
+              <div class="flex items-center rounded-md bg-light-surface border border-light-outline-variant focus-within:ring-2 focus-within:ring-light-primary focus-within:border-light-primary overflow-hidden">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant px-gutter-sm py-gutter-sm bg-light-surface-container-low border-r border-light-outline-variant shrink-0">+91</span>
+                <input id="kyc-member-mobile-${idx}" type="tel" inputmode="numeric" maxlength="10" placeholder="98765 43210" class="w-full px-gutter-md py-gutter-sm bg-transparent border-0 font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs sm:col-span-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Document Photos <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">(Optional)</span></span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <button type="button" class="member-doc-front-btn relative w-full min-h-[120px] rounded-md bg-light-surface border-2 border-dashed border-light-outline-variant hover:border-light-primary hover:bg-light-primary-container/20 flex flex-col items-center justify-center gap-gutter-xs p-gutter-md overflow-hidden transition-colors duration-state-change ease-state-change focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span class="doc-placeholder flex flex-col items-center gap-gutter-xs">
+                      <span class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_a_photo</span>
+                      </span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Front Photo</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tap to capture or upload</span>
+                    </span>
+                    <img alt="Member document front preview" hidden class="member-doc-front-preview absolute inset-0 w-full h-full object-cover">
+                  </button>
+                  <input type="file" accept="image/*" capture="environment" class="member-doc-front-input sr-only">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <button type="button" class="member-doc-back-btn relative w-full min-h-[120px] rounded-md bg-light-surface border-2 border-dashed border-light-outline-variant hover:border-light-primary hover:bg-light-primary-container/20 flex flex-col items-center justify-center gap-gutter-xs p-gutter-md overflow-hidden transition-colors duration-state-change ease-state-change focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span class="doc-placeholder flex flex-col items-center gap-gutter-xs">
+                      <span class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_a_photo</span>
+                      </span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Back Photo</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tap to capture or upload</span>
+                    </span>
+                    <img alt="Member document back preview" hidden class="member-doc-back-preview absolute inset-0 w-full h-full object-cover">
+                  </button>
+                  <input type="file" accept="image/*" capture="environment" class="member-doc-back-input sr-only">
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        const mPhotoBtn = card.querySelector('.member-photo-btn');
+        const mCameraBtn = card.querySelector('.member-camera-btn');
+        const mPhotoInput = card.querySelector('.member-photo-input');
+        const mPhotoPreview = card.querySelector('.member-photo-preview');
+        const mUserIcon = card.querySelector('.member-user-icon');
+        const mPhotoHint = card.querySelector('.member-photo-hint');
+        function triggerMemberPhoto() { mPhotoInput.click(); }
+        mPhotoBtn.addEventListener('click', triggerMemberPhoto);
+        mCameraBtn.addEventListener('click', triggerMemberPhoto);
+        mPhotoInput.addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            mPhotoPreview.src = ev.target.result;
+            mPhotoPreview.hidden = false;
+            mUserIcon.hidden = true;
+            mPhotoHint.textContent = 'Photo captured · Tap to retake';
+          };
+          reader.readAsDataURL(file);
+        });
+        function wireMemberDoc(btnSel, inputSel, previewSel) {
+          const btn = card.querySelector(btnSel);
+          const input = card.querySelector(inputSel);
+          const preview = card.querySelector(previewSel);
+          const placeholder = btn.querySelector('.doc-placeholder');
+          btn.addEventListener('click', function () { input.click(); });
+          input.addEventListener('change', function (e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+              preview.src = ev.target.result;
+              preview.hidden = false;
+              if (placeholder) placeholder.hidden = true;
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+        wireMemberDoc('.member-doc-front-btn', '.member-doc-front-input', '.member-doc-front-preview');
+        wireMemberDoc('.member-doc-back-btn', '.member-doc-back-input', '.member-doc-back-preview');
+        card.querySelector('.kyc-remove-member').addEventListener('click', function () { card.remove(); });
+        kycMembersList.appendChild(card);
+      });
+
+      const homeToast = document.getElementById('home-toast');
+      const homeToastText = document.getElementById('home-toast-text');
+      const homeToastClose = document.getElementById('home-toast-close');
+      let toastTimer = null;
+
+      function showHomeToast(msg) {
+        homeToastText.textContent = msg;
+        homeToast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { homeToast.hidden = true; }, 4500);
+      }
+      homeToastClose.addEventListener('click', function () { homeToast.hidden = true; });
+
+      function ensureAllFilterVisible(statusChangedTo) {
+        if ((statusChangedTo === 'booked' && activeFilter === 'available') ||
+            (statusChangedTo === 'available' && activeFilter === 'booked')) {
+          activeFilter = 'all';
+          filterChips.forEach(c => {
+            const isAll = c.getAttribute('data-filter') === 'all';
+            c.setAttribute('aria-pressed', String(isAll));
+            c.className = isAll
+              ? 'filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary-container text-light-on-primary-container border border-light-primary/30 transition-colors duration-state-change ease-state-change'
+              : 'filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change';
+          });
+        }
+      }
+
+      function formatShortDate(dtValue) {
+        const d = new Date(dtValue);
+        if (isNaN(d.getTime())) return 'Dec 19';
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      }
+
+      kycForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const room = rooms.find(r => r.number === kycRoomNumber);
+        const summary = recalcBill();
+        const wasBooked = room && room.status === 'booked';
+        if (room) {
+          room.status = 'booked';
+          room.guest = kycGuestName.value.trim() || 'Walk-in Guest';
+          room.mobile = kycGuestMobile.value.trim();
+          room.vehicle = kycGuestVehicle.value.trim();
+          room.ratePerDay = summary.rate;
+          room.checkinDt = kycCheckinDt.value;
+          room.checkoutDt = kycCheckoutDt.value;
+          room.paymentMode = kycPayMode;
+          room.paidPrimary = Math.max(0, Number(kycPaidOnline.value) || 0);
+          room.paidSecondary = kycPayMode === 'both' ? Math.max(0, Number(kycPaidCash.value) || 0) : 0;
+          room.orders = kycOrders.map(o => ({ ...o }));
+          const outLabel = 'Out ' + formatShortDate(kycCheckoutDt.value);
+          room.meta = summary.balance > 0
+            ? outLabel + ' · Due ' + formatINR(summary.balance)
+            : outLabel + ' · Paid';
+        }
+        ensureAllFilterVisible('booked');
+        updateStats();
+        renderRooms();
+        checkinView.hidden = true;
+        homeView.hidden = false;
+        window.scrollTo(0, 0);
+        if (room) {
+          showHomeToast(wasBooked
+            ? 'Room ' + room.number + ' updated for ' + room.guest + '.'
+            : 'Room ' + room.number + ' checked in for ' + room.guest + ' · Booked.');
+        }
+      });
+
+      kycCheckoutBtn.addEventListener('click', function () {
+        const room = rooms.find(r => r.number === kycRoomNumber);
+        if (room) {
+          room.status = 'available';
+          room.guest = '';
+          room.mobile = '';
+          room.vehicle = '';
+          room.ratePerDay = room.rate;
+          room.paidPrimary = 0;
+          room.paidSecondary = 0;
+          room.orders = [];
+          room.meta = 'Available';
+        }
+        ensureAllFilterVisible('available');
+        updateStats();
+        renderRooms();
+        checkinView.hidden = true;
+        homeView.hidden = false;
+        window.scrollTo(0, 0);
+        if (room) {
+          showHomeToast('Room ' + room.number + ' checked out & settled · Now Available.');
+        }
+      });
+
+      updateStats();
+      renderRooms();
+    })();
+  </script>
+
+
+</body></html>
