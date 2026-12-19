@@ -212,28 +212,28 @@
     <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-xl py-gutter-sm">
       <ul class="max-w-2xl mx-auto grid grid-cols-4 gap-gutter-md">
         <li>
-          <a href="#home" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md bg-light-primary-container/60 text-light-on-primary-container">
+          <button type="button" data-nav-tab="home" aria-current="page" class="nav-tab-btn w-full flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md bg-light-primary-container/60 text-light-on-primary-container transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">grid_view</span>
             <span data-design-text-token="label-md" class="font-label text-label-md">Home</span>
-          </a>
+          </button>
         </li>
         <li>
-          <a href="#bookings" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface">
+          <button type="button" data-nav-tab="bookings" class="nav-tab-btn w-full flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
             <span data-design-text-token="label-md" class="font-label text-label-md">Bookings</span>
-          </a>
+          </button>
         </li>
         <li>
-          <a href="#guests" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface">
+          <button type="button" data-nav-tab="guests" class="nav-tab-btn w-full flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
             <span data-design-text-token="label-md" class="font-label text-label-md">Guests</span>
-          </a>
+          </button>
         </li>
         <li>
-          <a href="#housekeeping" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cleaning_services</span>
-            <span data-design-text-token="label-md" class="font-label text-label-md">Rooms</span>
-          </a>
+          <button type="button" data-nav-tab="analytics" class="nav-tab-btn w-full flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Analytics</span>
+          </button>
         </li>
       </ul>
     </nav>
@@ -560,6 +560,191 @@
         </div>
       </form>
     </main>
+  </div>
+
+  <!-- In-Page Business Analytics View (Tablet) -->
+  <div id="analytics-view" hidden class="min-h-[1024px] w-full bg-light-surface flex flex-col pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm md:gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span>
+          </div>
+          <div>
+            <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Business Analytics</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Kaya Suites · Sales &amp; Bookings</p>
+          </div>
+        </div>
+
+        <div role="tablist" aria-label="Analytics time period" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant">
+          <button type="button" role="tab" aria-selected="true" data-analytics-period="weekly" class="analytics-period-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">Weekly</button>
+          <button type="button" role="tab" aria-selected="false" data-analytics-period="monthly" class="analytics-period-btn px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">Monthly</button>
+          <button type="button" role="tab" aria-selected="false" data-analytics-period="yearly" class="analytics-period-btn px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">Yearly</button>
+          <button type="button" role="tab" aria-selected="false" data-analytics-period="all" class="analytics-period-btn px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">All Time</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- KPI Summary Cards -->
+      <section aria-label="Business summary" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+        <div class="bg-light-surface-container-lowest rounded-lg p-gutter-md border border-light-outline-variant flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Total Sales</span>
+            <span id="analytics-kpi-growth" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-available-container text-on-available-container tabular-nums">+14.2%</span>
+          </div>
+          <p id="analytics-kpi-revenue" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">₹1,84,500</p>
+          <p id="analytics-kpi-revenue-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">vs ₹1,61,550 last period</p>
+        </div>
+
+        <div class="bg-light-surface-container-lowest rounded-lg p-gutter-md border border-light-outline-variant flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Room Bookings</span>
+            <span id="analytics-kpi-occ" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container tabular-nums">78% Occ</span>
+          </div>
+          <p id="analytics-kpi-bookings" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">46</p>
+          <p id="analytics-kpi-bookings-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Avg ₹4,010 / booking</p>
+        </div>
+
+        <div class="bg-light-surface-container-lowest rounded-lg p-gutter-md border border-light-outline-variant flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Room Orders &amp; Extras</span>
+            <span class="material-symbols-outlined text-title-md text-available" aria-hidden="true">restaurant</span>
+          </div>
+          <p id="analytics-kpi-extras" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">₹12,480</p>
+          <p id="analytics-kpi-extras-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Water, chai, snacks &amp; meals</p>
+        </div>
+      </section>
+
+      <!-- Primary Vertical Bar Chart: Sales & Comparison -->
+      <section aria-label="Sales comparison chart" class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 id="analytics-chart-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Weekly Sales Comparison</h2>
+            <p id="analytics-chart-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tap any bar to inspect daily room &amp; extras revenue</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface">
+              <span class="w-2.5 h-2.5 rounded-sm bg-light-primary" aria-hidden="true"></span>
+              Current Sales
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant">
+              <span class="w-2.5 h-2.5 rounded-sm bg-light-outline-variant" aria-hidden="true"></span>
+              Previous
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-available">
+              <span class="w-2.5 h-2.5 rounded-sm bg-available" aria-hidden="true"></span>
+              Extras
+            </span>
+          </div>
+        </div>
+
+        <div class="flex gap-gutter-sm items-stretch pt-gutter-sm">
+          <!-- Y-Axis Labels -->
+          <div id="analytics-yaxis" class="flex flex-col justify-between text-right pr-gutter-xs pb-7 font-mono text-body-sm text-light-on-surface-variant tabular-nums shrink-0"></div>
+          <!-- Vertical Bars Area -->
+          <div class="flex-1 flex flex-col">
+            <div id="analytics-bars-grid" class="relative h-56 border-b border-light-outline-variant flex items-end justify-around gap-gutter-sm px-gutter-xs">
+              <!-- Horizontal guide lines + vertical bar columns rendered by JS -->
+            </div>
+            <div id="analytics-xaxis" class="flex items-center justify-around gap-gutter-sm pt-gutter-sm px-gutter-xs"></div>
+          </div>
+        </div>
+
+        <!-- Selected Bar Detail Pill -->
+        <div id="analytics-bar-detail" class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+          <span id="analytics-detail-label" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Fri · Peak Day</span>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <span id="analytics-detail-sales" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">Sales ₹34,800</span>
+            <span id="analytics-detail-extras" data-design-text-token="mono-md" class="font-mono text-mono-md text-available tabular-nums">Extras ₹2,640</span>
+            <span id="analytics-detail-bookings" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">9 Bookings</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Room Category Vertical Bars & Payment Mode Split -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        <!-- Room Category Vertical Bars -->
+        <section aria-label="Room category performance" class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sales by Room Type</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Vertical comparison across room categories</p>
+          </div>
+          <div id="analytics-category-bars" class="h-44 border-b border-light-outline-variant flex items-end justify-around gap-gutter-sm pt-gutter-md px-gutter-xs"></div>
+          <div id="analytics-category-labels" class="flex items-start justify-around gap-gutter-sm text-center"></div>
+        </section>
+
+        <!-- Payment Collection Breakdown -->
+        <section aria-label="Payment collection breakdown" class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col justify-between gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Collection Breakdown</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Online / UPI vs Cash &amp; Pending Balance</p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="w-full h-4 rounded-full bg-light-surface-container-low overflow-hidden flex">
+              <div id="analytics-pay-online-bar" class="h-full bg-light-primary" style="width: 66%;"></div>
+              <div id="analytics-pay-cash-bar" class="h-full bg-available" style="width: 28%;"></div>
+              <div id="analytics-pay-due-bar" class="h-full bg-booked" style="width: 6%;"></div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-gutter-xs font-body text-body-md text-light-on-surface">
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+                  Online / UPI
+                </span>
+                <span id="analytics-pay-online-val" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹1,21,770 (66%)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-gutter-xs font-body text-body-md text-light-on-surface">
+                  <span class="w-2.5 h-2.5 rounded-full bg-available" aria-hidden="true"></span>
+                  Cash Collected
+                </span>
+                <span id="analytics-pay-cash-val" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹51,660 (28%)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-gutter-xs font-body text-body-md text-light-on-surface">
+                  <span class="w-2.5 h-2.5 rounded-full bg-booked" aria-hidden="true"></span>
+                  Pending Checkout Due
+                </span>
+                <span id="analytics-pay-due-val" class="font-mono text-mono-md text-booked tabular-nums">₹11,070 (6%)</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation Tabs (Analytics Active) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-xl py-gutter-sm">
+      <ul class="max-w-2xl mx-auto grid grid-cols-4 gap-gutter-md">
+        <li>
+          <button type="button" data-nav-tab="home" class="nav-tab-btn w-full flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">grid_view</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Home</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" data-nav-tab="bookings" class="nav-tab-btn w-full flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Bookings</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" data-nav-tab="guests" class="nav-tab-btn w-full flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Guests</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" data-nav-tab="analytics" aria-current="page" class="nav-tab-btn w-full flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md bg-light-primary-container/60 text-light-on-primary-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Analytics</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
   </div>
 
   <script>
@@ -1232,8 +1417,233 @@
         }
       });
 
+      const analyticsView = document.getElementById('analytics-view');
+      const analyticsData = {
+        weekly: {
+          title: 'Weekly Sales Comparison',
+          subtitle: 'Tap any bar to inspect daily room & extras revenue',
+          revenue: 184500, prevRevenue: 161550, growth: '+14.2%',
+          bookings: 46, occ: '78% Occ', extras: 12480,
+          onlinePct: 66, cashPct: 28, duePct: 6,
+          bars: [
+            { label: 'Mon', sales: 18500, prev: 15200, extras: 1120, bookings: 5 },
+            { label: 'Tue', sales: 21400, prev: 19800, extras: 1450, bookings: 6 },
+            { label: 'Wed', sales: 24900, prev: 21000, extras: 1680, bookings: 6 },
+            { label: 'Thu', sales: 22600, prev: 23400, extras: 1520, bookings: 6 },
+            { label: 'Fri', sales: 34800, prev: 29200, extras: 2640, bookings: 9 },
+            { label: 'Sat', sales: 36500, prev: 31400, extras: 2490, bookings: 8 },
+            { label: 'Sun', sales: 25800, prev: 21550, extras: 1580, bookings: 6 }
+          ],
+          categories: [
+            { name: 'Deluxe King', revenue: 64200, bookings: 18 },
+            { name: 'Maharaja Suite', revenue: 49500, bookings: 9 },
+            { name: 'Exec Suite', revenue: 35900, bookings: 6 },
+            { name: 'Twin Garden', revenue: 23900, bookings: 8 },
+            { name: 'Classic Queen', revenue: 11000, bookings: 5 }
+          ]
+        },
+        monthly: {
+          title: 'Monthly Sales Comparison',
+          subtitle: 'Last 6 months room sales vs previous cycle',
+          revenue: 742000, prevRevenue: 658000, growth: '+12.8%',
+          bookings: 184, occ: '81% Occ', extras: 48600,
+          onlinePct: 71, cashPct: 24, duePct: 5,
+          bars: [
+            { label: 'Jul', sales: 96000, prev: 88000, extras: 6200, bookings: 25 },
+            { label: 'Aug', sales: 112000, prev: 98000, extras: 7400, bookings: 29 },
+            { label: 'Sep', sales: 108000, prev: 102000, extras: 6900, bookings: 27 },
+            { label: 'Oct', sales: 134000, prev: 116000, extras: 8900, bookings: 33 },
+            { label: 'Nov', sales: 142000, prev: 124000, extras: 9400, bookings: 35 },
+            { label: 'Dec', sales: 150000, prev: 130000, extras: 9800, bookings: 35 }
+          ],
+          categories: [
+            { name: 'Deluxe King', revenue: 258000, bookings: 72 },
+            { name: 'Maharaja Suite', revenue: 198000, bookings: 36 },
+            { name: 'Exec Suite', revenue: 144000, bookings: 24 },
+            { name: 'Twin Garden', revenue: 94000, bookings: 32 },
+            { name: 'Classic Queen', revenue: 48000, bookings: 20 }
+          ]
+        },
+        yearly: {
+          title: 'Yearly Business Comparison',
+          subtitle: 'Annual revenue growth across 2022–2026',
+          revenue: 8640000, prevRevenue: 7320000, growth: '+18.0%',
+          bookings: 2140, occ: '79% Occ', extras: 542000,
+          onlinePct: 74, cashPct: 22, duePct: 4,
+          bars: [
+            { label: '2022', sales: 1180000, prev: 980000, extras: 72000, bookings: 310 },
+            { label: '2023', sales: 1460000, prev: 1180000, extras: 91000, bookings: 375 },
+            { label: '2024', sales: 1740000, prev: 1460000, extras: 108000, bookings: 440 },
+            { label: '2025', sales: 2010000, prev: 1740000, extras: 129000, bookings: 495 },
+            { label: '2026', sales: 2250000, prev: 2010000, extras: 142000, bookings: 520 }
+          ],
+          categories: [
+            { name: 'Deluxe King', revenue: 3020000, bookings: 840 },
+            { name: 'Maharaja Suite', revenue: 2310000, bookings: 420 },
+            { name: 'Exec Suite', revenue: 1680000, bookings: 280 },
+            { name: 'Twin Garden', revenue: 1080000, bookings: 360 },
+            { name: 'Classic Queen', revenue: 550000, bookings: 240 }
+          ]
+        },
+        all: {
+          title: 'All-Time Sales & Bookings',
+          subtitle: 'Cumulative business performance since launch',
+          revenue: 11240000, prevRevenue: 9410000, growth: '+19.4%',
+          bookings: 2790, occ: '77% Occ', extras: 718000,
+          onlinePct: 72, cashPct: 24, duePct: 4,
+          bars: [
+            { label: 'Q1', sales: 2420000, prev: 2010000, extras: 152000, bookings: 610 },
+            { label: 'Q2', sales: 2680000, prev: 2240000, extras: 171000, bookings: 670 },
+            { label: 'Q3', sales: 2890000, prev: 2460000, extras: 184000, bookings: 715 },
+            { label: 'Q4', sales: 3250000, prev: 2700000, extras: 211000, bookings: 795 }
+          ],
+          categories: [
+            { name: 'Deluxe King', revenue: 3940000, bookings: 1095 },
+            { name: 'Maharaja Suite', revenue: 2980000, bookings: 540 },
+            { name: 'Exec Suite', revenue: 2190000, bookings: 365 },
+            { name: 'Twin Garden', revenue: 1410000, bookings: 475 },
+            { name: 'Classic Queen', revenue: 720000, bookings: 315 }
+          ]
+        }
+      };
+
+      let activeAnalyticsPeriod = 'weekly';
+      let selectedBarIndex = 4;
+
+      function formatCompactINR(val) {
+        if (val >= 10000000) return '₹' + (val / 10000000).toFixed(1) + 'Cr';
+        if (val >= 100000) return '₹' + (val / 100000).toFixed(1) + 'L';
+        if (val >= 1000) return '₹' + Math.round(val / 1000) + 'k';
+        return '₹' + val;
+      }
+
+      function renderAnalytics() {
+        const d = analyticsData[activeAnalyticsPeriod];
+        if (selectedBarIndex >= d.bars.length) selectedBarIndex = d.bars.length - 1;
+
+        document.getElementById('analytics-chart-title').textContent = d.title;
+        document.getElementById('analytics-chart-subtitle').textContent = d.subtitle;
+        document.getElementById('analytics-kpi-revenue').textContent = formatINR(d.revenue);
+        document.getElementById('analytics-kpi-revenue-sub').textContent = 'vs ' + formatINR(d.prevRevenue) + ' last period';
+        document.getElementById('analytics-kpi-growth').textContent = d.growth;
+        document.getElementById('analytics-kpi-bookings').textContent = String(d.bookings);
+        document.getElementById('analytics-kpi-occ').textContent = d.occ;
+        document.getElementById('analytics-kpi-bookings-sub').textContent = 'Avg ' + formatINR(Math.round(d.revenue / d.bookings)) + ' / booking';
+        document.getElementById('analytics-kpi-extras').textContent = formatINR(d.extras);
+
+        const maxVal = Math.max(...d.bars.map(b => Math.max(b.sales, b.prev))) * 1.12;
+        const yaxis = document.getElementById('analytics-yaxis');
+        yaxis.innerHTML = [1, 0.75, 0.5, 0.25, 0].map(p => `<span>${formatCompactINR(Math.round(maxVal * p))}</span>`).join('');
+
+        const barsGrid = document.getElementById('analytics-bars-grid');
+        const xaxis = document.getElementById('analytics-xaxis');
+        barsGrid.innerHTML = '';
+        xaxis.innerHTML = '';
+
+        d.bars.forEach((b, idx) => {
+          const isSelected = idx === selectedBarIndex;
+          const salesPct = Math.max(8, Math.round((b.sales / maxVal) * 100));
+          const prevPct = Math.max(6, Math.round((b.prev / maxVal) * 100));
+          const extrasPct = Math.max(4, Math.round((b.extras / maxVal) * 100));
+
+          const col = document.createElement('button');
+          col.type = 'button';
+          col.setAttribute('aria-label', b.label + ' sales ' + formatINR(b.sales));
+          col.className = 'group flex-1 h-full flex items-end justify-center gap-1 px-1 rounded-t-md transition-colors duration-state-change ease-state-change ' + (isSelected ? 'bg-light-primary-container/35' : 'hover:bg-light-surface-container-low/70');
+          col.innerHTML = `
+            <span class="w-2.5 sm:w-3 rounded-t-sm bg-light-outline-variant/70 transition-all duration-surface-enter" style="height: ${prevPct}%;"></span>
+            <span class="w-3 sm:w-4 rounded-t-sm ${isSelected ? 'bg-light-primary ring-2 ring-light-primary/30' : 'bg-light-primary/85 group-hover:bg-light-primary'} transition-all duration-surface-enter" style="height: ${salesPct}%;"></span>
+            <span class="w-2 sm:w-2.5 rounded-t-sm bg-available transition-all duration-surface-enter" style="height: ${extrasPct}%;"></span>
+          `;
+          col.addEventListener('click', function () {
+            selectedBarIndex = idx;
+            renderAnalytics();
+          });
+          barsGrid.appendChild(col);
+
+          const xlbl = document.createElement('span');
+          xlbl.className = 'flex-1 text-center font-label text-label-sm ' + (isSelected ? 'text-light-primary' : 'text-light-on-surface-variant');
+          xlbl.textContent = b.label;
+          xaxis.appendChild(xlbl);
+        });
+
+        const sel = d.bars[selectedBarIndex];
+        document.getElementById('analytics-detail-label').textContent = sel.label + ' · Selected Period';
+        document.getElementById('analytics-detail-sales').textContent = 'Sales ' + formatINR(sel.sales);
+        document.getElementById('analytics-detail-extras').textContent = 'Extras ' + formatINR(sel.extras);
+        document.getElementById('analytics-detail-bookings').textContent = sel.bookings + ' Bookings';
+
+        const catMax = Math.max(...d.categories.map(c => c.revenue)) * 1.15;
+        const catBars = document.getElementById('analytics-category-bars');
+        const catLabels = document.getElementById('analytics-category-labels');
+        catBars.innerHTML = '';
+        catLabels.innerHTML = '';
+        d.categories.forEach((c, idx) => {
+          const pct = Math.max(12, Math.round((c.revenue / catMax) * 100));
+          const barWrap = document.createElement('div');
+          barWrap.className = 'flex-1 h-full flex flex-col items-center justify-end gap-gutter-xs';
+          barWrap.innerHTML = `
+            <span class="font-mono text-body-sm text-light-on-surface-variant tabular-nums">${formatCompactINR(c.revenue)}</span>
+            <div class="w-7 sm:w-9 rounded-t-md ${idx === 0 ? 'bg-light-primary' : idx === 1 ? 'bg-available' : 'bg-light-primary/70'}" style="height: ${pct}%;"></div>
+          `;
+          catBars.appendChild(barWrap);
+
+          const lblWrap = document.createElement('div');
+          lblWrap.className = 'flex-1 flex flex-col items-center';
+          lblWrap.innerHTML = `
+            <span class="font-label text-label-sm text-light-on-surface">${c.name}</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">${c.bookings} stays</span>
+          `;
+          catLabels.appendChild(lblWrap);
+        });
+
+        const onlineAmt = Math.round((d.revenue * d.onlinePct) / 100);
+        const cashAmt = Math.round((d.revenue * d.cashPct) / 100);
+        const dueAmt = Math.max(0, d.revenue - onlineAmt - cashAmt);
+        document.getElementById('analytics-pay-online-bar').style.width = d.onlinePct + '%';
+        document.getElementById('analytics-pay-cash-bar').style.width = d.cashPct + '%';
+        document.getElementById('analytics-pay-due-bar').style.width = d.duePct + '%';
+        document.getElementById('analytics-pay-online-val').textContent = formatINR(onlineAmt) + ' (' + d.onlinePct + '%)';
+        document.getElementById('analytics-pay-cash-val').textContent = formatINR(cashAmt) + ' (' + d.cashPct + '%)';
+        document.getElementById('analytics-pay-due-val').textContent = formatINR(dueAmt) + ' (' + d.duePct + '%)';
+      }
+
+      document.querySelectorAll('.analytics-period-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          activeAnalyticsPeriod = btn.getAttribute('data-analytics-period');
+          selectedBarIndex = analyticsData[activeAnalyticsPeriod].bars.length - 1;
+          document.querySelectorAll('.analytics-period-btn').forEach(b => {
+            const active = b.getAttribute('data-analytics-period') === activeAnalyticsPeriod;
+            b.setAttribute('aria-selected', String(active));
+            b.className = active
+              ? 'analytics-period-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change'
+              : 'analytics-period-btn px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change';
+          });
+          renderAnalytics();
+        });
+      });
+
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const tab = btn.getAttribute('data-nav-tab');
+          if (tab === 'analytics') {
+            homeView.hidden = true;
+            checkinView.hidden = true;
+            analyticsView.hidden = false;
+            renderAnalytics();
+            window.scrollTo(0, 0);
+          } else {
+            analyticsView.hidden = true;
+            checkinView.hidden = true;
+            homeView.hidden = false;
+            window.scrollTo(0, 0);
+          }
+        });
+      });
+
       updateStats();
       renderRooms();
+      renderAnalytics();
     })();
   </script>
 
